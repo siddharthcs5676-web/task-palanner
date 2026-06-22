@@ -1,23 +1,51 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
+import TaskList from "./TaskList";
 
 function App() {
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
+  const [message, setMessage] = useState("Add a task to get started!");
+  const [bgColor, setBgColor] = useState("white");
+
+  const addTask = () => {
+    if (task.trim() === "") return;
+
+    setTasks([...tasks, task]);
+    setMessage(`Task added: ${task}!`);
+    setTask("");
+    setBgColor("lightblue");
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div className="container mt-5">
+      <div className="card p-4 mb-4">
+        <h1 style={{ backgroundColor: bgColor }}>
+          Task Planner
+        </h1>
+
+        <input
+          type="text"
+          className="form-control mb-3"
+          placeholder="Enter Task"
+          value={task}
+          onChange={(e) => setTask(e.target.value)}
+        />
+
+        <button
+          className="btn btn-primary"
+          onClick={addTask}
         >
-          Learn React
-        </a>
-      </header>
+          Add Task
+        </button>
+
+        <hr />
+
+        <TaskList
+          tasks={tasks}
+          message={message}
+        />
+      </div>
     </div>
   );
 }
